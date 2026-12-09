@@ -21,7 +21,7 @@ export default function ChatListPage() {
   return (
     <div className="flex flex-col h-screen max-w-md mx-auto bg-[#F8F9FA] relative font-sans overflow-hidden">
       
-      {/* 1. HEADER */}
+      {/* HEADER */}
       <header className="flex items-center justify-between px-4 py-3 bg-[#F8F9FA] sticky top-0 z-10">
         <div className="flex items-center gap-2">
           <img src="/pavogram-logo.png" alt="Logo" className="w-7 h-7 rounded-lg object-contain" />
@@ -41,8 +41,11 @@ export default function ChatListPage() {
         </div>
       </header>
 
-      {/* 2. STORIES (No scrollbar) */}
-      <div className="flex gap-4 overflow-x-auto px-4 py-1 pb-3 scrollbar-hide">
+      {/* STORIES - Scrollbar completely hidden using inline styles */}
+      <div 
+        className="flex gap-4 overflow-x-auto px-4 py-1 pb-3"
+        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+      >
         {stories.map((story, index) => (
           <div key={index} className="flex flex-col items-center flex-shrink-0 cursor-pointer">
             <div className="relative p-[2px] rounded-full border-[1.5px] border-[#5B46F6]">
@@ -54,10 +57,9 @@ export default function ChatListPage() {
         ))}
       </div>
 
-      {/* 3. AI SEARCH BAR (Updated) */}
+      {/* AI SEARCH BAR */}
       <div className="px-4 py-2">
         <div className="flex items-center bg-white border border-gray-200 rounded-full px-4 py-2.5 text-sm text-gray-400 shadow-sm">
-          {/* Unique Sparkle Icon */}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D2BB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 flex-shrink-0">
             <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" fill="#00D2BB" fillOpacity="0.2"/>
           </svg>
@@ -65,8 +67,11 @@ export default function ChatListPage() {
         </div>
       </div>
 
-      {/* 4. TABS (Smaller, Cleaner, Exact SVGs, No Scrollbar) */}
-      <div className="flex gap-2 px-4 py-2 overflow-x-auto scrollbar-hide">
+      {/* TABS - Scrollbar completely hidden using inline styles */}
+      <div 
+        className="flex gap-2 px-4 py-2 overflow-x-auto"
+        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+      >
         <button className="bg-[#5B46F6] text-white px-3.5 py-1.5 rounded-full text-[13px] font-medium flex items-center gap-1.5 whitespace-nowrap shadow-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
           All
@@ -85,12 +90,14 @@ export default function ChatListPage() {
         </button>
       </div>
 
-      {/* 5. CHAT LIST */}
-      <div className="flex-1 overflow-y-auto bg-white pb-24 scrollbar-hide">
+      {/* CHAT LIST */}
+      <div 
+        className="flex-1 overflow-y-auto bg-white pb-24"
+        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+      >
         {chats.map((chat, index) => (
           <div key={index} className="flex items-center px-4 py-3 hover:bg-gray-50 cursor-pointer">
             
-            {/* Avatar */}
             {chat.isGroup ? (
               <div className="w-12 h-12 mr-4 relative flex-shrink-0">
                 <img src="https://i.pravatar.cc/150?img=12" alt="Group" className="w-8 h-8 rounded-full absolute top-0 left-0 border-2 border-white shadow-sm" />
@@ -100,7 +107,6 @@ export default function ChatListPage() {
               <img src={chat.img} alt={chat.name} className="w-[46px] h-[46px] rounded-full object-cover mr-4 flex-shrink-0" />
             )}
 
-            {/* Chat Details */}
             <div className="flex-1 border-b border-gray-100 pb-3 min-w-0">
               <div className="flex justify-between items-center mb-0.5">
                 <h3 className="font-semibold text-[#0D1017] text-[15px] truncate">{chat.name}</h3>
@@ -109,7 +115,6 @@ export default function ChatListPage() {
               <div className="flex justify-between items-center">
                 <p className="text-[13px] text-gray-500 truncate pr-2">{chat.msg}</p>
                 
-                {/* Badges & Ticks */}
                 {chat.unread > 0 ? (
                   <span className="bg-[#00D2BB] text-white text-[11px] font-bold w-5 h-5 flex items-center justify-center rounded-full flex-shrink-0">
                     {chat.unread}
@@ -125,14 +130,12 @@ export default function ChatListPage() {
         ))}
       </div>
 
-      {/* 6. BOTTOM NAVIGATION (Curved cutout + Bigger Icons) */}
+      {/* BOTTOM NAVIGATION */}
       <div className="absolute bottom-0 w-full z-20">
         <div className="relative w-full h-[70px] bg-white flex justify-between items-center px-4 rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
           
-          {/* The Curved Cutout Effect behind the Floating Button */}
           <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 w-[90px] h-[45px] bg-white rounded-t-full border-t border-white"></div>
           
-          {/* Floating Button */}
           <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 z-30">
             <button className="bg-[#5B46F6] text-white p-4 rounded-full shadow-[0_4px_15px_rgba(91,70,246,0.4)] border-4 border-white">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6">
@@ -141,7 +144,6 @@ export default function ChatListPage() {
             </button>
           </div>
 
-          {/* Nav Items */}
           <button className="flex flex-col items-center justify-center text-[#5B46F6] w-16 z-10">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
@@ -156,7 +158,7 @@ export default function ChatListPage() {
             <span className="text-[10px] font-medium mt-1">Updates</span>
           </button>
 
-          <div className="w-16"></div> {/* Space for button */}
+          <div className="w-16"></div>
 
           <button className="flex flex-col items-center justify-center text-gray-500 hover:text-[#5B46F6] w-16 z-10">
              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
