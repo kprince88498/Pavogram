@@ -1,7 +1,6 @@
 import React from 'react';
 
 export default function ChatListPage() {
-  // Dummy data for UI testing (Baad mein hum ise backend se connect karenge)
   const stories = [
     { name: "In meeting", img: "https://i.pravatar.cc/150?img=1", status: "In meeting" },
     { name: "Active", img: "https://i.pravatar.cc/150?img=2", status: "Active" },
@@ -24,10 +23,11 @@ export default function ChatListPage() {
       {/* 1. HEADER */}
       <header className="flex items-center justify-between p-4 bg-white sticky top-0 z-10">
         <div className="flex items-center gap-2">
-          <img src="/pavogram-logo.png" alt="Pavogram Logo" className="w-8 h-8 rounded-lg" />
+          {/* LOGO FIX: added object-contain and fixed width/height */}
+          <img src="/pavogram-logo.png" alt="Pavogram Logo" className="w-8 h-8 rounded-lg object-contain" />
           <h1 className="text-xl font-bold text-pavogram-navy">Pavogram</h1>
         </div>
-        <div className="flex gap-4 text-gray-500">
+        <div className="flex gap-4 text-gray-500 text-xl">
           <button className="hover:text-pavogram-royal">🔄</button>
           <button className="hover:text-pavogram-royal">📷</button>
           <button className="hover:text-pavogram-royal">⋮</button>
@@ -47,7 +47,7 @@ export default function ChatListPage() {
       </div>
 
       {/* 3. STORIES / STATUS */}
-      <div className="flex gap-4 overflow-x-auto px-4 py-2 scrollbar-hide">
+      <div className="flex gap-4 overflow-x-auto px-4 py-2">
         {stories.map((story, index) => (
           <div key={index} className="flex flex-col items-center flex-shrink-0 cursor-pointer">
             <div className="relative p-0.5 rounded-full bg-gradient-to-tr from-pavogram-royal to-pavogram-mint">
@@ -61,26 +61,26 @@ export default function ChatListPage() {
 
       {/* 4. TABS */}
       <div className="flex gap-2 px-4 py-2 border-b border-gray-100 overflow-x-auto text-xs font-semibold text-gray-500">
-        <button className="bg-pavogram-royal text-white px-4 py-1.5 rounded-full flex items-center gap-1">📩 All</button>
-        <button className="bg-gray-100 px-4 py-1.5 rounded-full">Unread</button>
-        <button className="bg-gray-100 px-4 py-1.5 rounded-full">⭐ Favorites</button>
-        <button className="bg-gray-100 px-4 py-1.5 rounded-full">👥 Groups</button>
+        <button className="bg-pavogram-royal text-white px-4 py-1.5 rounded-full flex items-center gap-1 whitespace-nowrap">📩 All</button>
+        <button className="bg-gray-100 px-4 py-1.5 rounded-full whitespace-nowrap">Unread</button>
+        <button className="bg-gray-100 px-4 py-1.5 rounded-full whitespace-nowrap">⭐ Favorites</button>
+        <button className="bg-gray-100 px-4 py-1.5 rounded-full whitespace-nowrap">👥 Groups</button>
       </div>
 
       {/* 5. CHAT LIST */}
       <div className="flex-1 overflow-y-auto pb-20">
         {chats.map((chat, index) => (
           <div key={index} className="flex items-center p-4 hover:bg-gray-50 cursor-pointer">
-            <img src={chat.img} alt={chat.name} className="w-12 h-12 rounded-full object-cover mr-4" />
-            <div className="flex-1 border-b border-gray-100 pb-3">
+            <img src={chat.img} alt={chat.name} className="w-12 h-12 rounded-full object-cover mr-4 flex-shrink-0" />
+            <div className="flex-1 border-b border-gray-100 pb-3 min-w-0">
               <div className="flex justify-between items-center mb-1">
-                <h3 className="font-semibold text-pavogram-navy text-sm">{chat.name}</h3>
-                <span className="text-[10px] text-gray-400">{chat.time}</span>
+                <h3 className="font-semibold text-pavogram-navy text-sm truncate">{chat.name}</h3>
+                <span className="text-[10px] text-gray-400 flex-shrink-0 ml-2">{chat.time}</span>
               </div>
               <div className="flex justify-between items-center">
-                <p className="text-xs text-gray-500 truncate w-48">{chat.msg}</p>
+                <p className="text-xs text-gray-500 truncate">{chat.msg}</p>
                 {chat.unread > 0 && (
-                  <span className="bg-pavogram-mint text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+                  <span className="bg-pavogram-mint text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full ml-2 flex-shrink-0">
                     {chat.unread}
                   </span>
                 )}
@@ -91,27 +91,27 @@ export default function ChatListPage() {
       </div>
 
       {/* 6. FLOATING ACTION BUTTON (New Chat) */}
-      <button className="absolute bottom-20 right-4 bg-pavogram-royal text-white p-4 rounded-full shadow-lg shadow-pavogram-royal/40 hover:bg-pavogram-deep transition-all">
+      <button className="absolute bottom-20 right-4 bg-pavogram-royal text-white p-4 rounded-full shadow-lg shadow-pavogram-royal/40 hover:bg-pavogram-deep transition-all z-20">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
           <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
         </svg>
       </button>
 
       {/* 7. BOTTOM NAVIGATION */}
-      <nav className="absolute bottom-0 w-full bg-white border-t border-gray-100 flex justify-around items-center py-3 px-2">
+      <nav className="absolute bottom-0 w-full bg-white border-t border-gray-100 flex justify-around items-center py-3 px-2 z-10">
         <button className="flex flex-col items-center text-pavogram-royal">
           <span className="text-xl">💬</span>
           <span className="text-[10px] font-bold mt-1">Chats</span>
         </button>
-        <button className="flex flex-col items-center text-gray-400 hover:text-pavogram-royal">
+        <button className="flex flex-col items-center text-gray-400 hover:text-pavogram-royal transition-colors">
           <span className="text-xl">⭕</span>
           <span className="text-[10px] mt-1">Updates</span>
         </button>
-        <button className="flex flex-col items-center text-gray-400 hover:text-pavogram-royal">
+        <button className="flex flex-col items-center text-gray-400 hover:text-pavogram-royal transition-colors">
           <span className="text-xl">👥</span>
           <span className="text-[10px] mt-1">Communities</span>
         </button>
-        <button className="flex flex-col items-center text-gray-400 hover:text-pavogram-royal">
+        <button className="flex flex-col items-center text-gray-400 hover:text-pavogram-royal transition-colors">
           <span className="text-xl">📞</span>
           <span className="text-[10px] mt-1">Calls</span>
         </button>
