@@ -145,7 +145,7 @@ export default function ChatListPage() {
       <div className="px-4 py-2">
         <div className="flex items-center bg-white border border-gray-200 rounded-full px-4 py-2.5 text-sm text-gray-400 shadow-sm">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D2BB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 flex-shrink-0">
-            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" fill="#00D2BB" fillOpacity="0.2" />
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" fill="#00D2BB" fillOpacity="0.2"/>
           </svg>
           <input type="text" placeholder="Ask Pavogram AI or search chats..." className="bg-transparent outline-none w-full text-[#0D1017]" />
         </div>
@@ -165,9 +165,7 @@ export default function ChatListPage() {
               : 'tab-btn-inactive bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
           }`}
         >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-          </svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
           All
         </button>
 
@@ -180,9 +178,7 @@ export default function ChatListPage() {
               : 'tab-btn-inactive bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
           }`}
         >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12H5V5h14v10z" />
-          </svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12H5V5h14v10z"/></svg>
           Unread
         </button>
 
@@ -195,9 +191,7 @@ export default function ChatListPage() {
               : 'tab-btn-inactive bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
           }`}
         >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-          </svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           Favorites
         </button>
 
@@ -210,9 +204,7 @@ export default function ChatListPage() {
               : 'tab-btn-inactive bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
           }`}
         >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
-          </svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
           Groups
         </button>
       </div>
@@ -262,12 +254,12 @@ export default function ChatListPage() {
       {/* BOTTOM NAVIGATION */}
       <div className="absolute bottom-0 left-0 right-0 z-20 select-none">
 
-        {/* Purple Center Floating Telegram Button */}
+        {/* Original Purple Telegram Floating Button */}
         <div className="absolute -top-5 left-1/2 -translate-x-1/2 z-30">
           <button
             type="button"
             onClick={() => setActiveNav('new')}
-            className="fab-btn w-[64px] h-[64px] rounded-full bg-[#5B46F6] flex items-center justify-center text-[#5B46F6] shadow-[0_5px_18px_rgba(91,70,246,0.28)] outline-none"
+            className="fab-btn w-14 h-14 rounded-full bg-[#5B46F6] flex items-center justify-center text-[#5B46F6] shadow-md outline-none"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">
               <title>sharp-telegram</title>
@@ -277,48 +269,25 @@ export default function ChatListPage() {
           </button>
         </div>
 
-        {/* Bottom Bar With Smooth U-Shaped Center Curve */}
-        <div className="relative w-full h-[68px] flex items-center justify-between px-2">
+        {/* Continuous White Background With Smooth Center Curve */}
+        <div className="relative w-full h-[68px] flex items-center justify-between px-2 rounded-t-[26px] shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
 
-          {/* SVG Curved White Background */}
           <svg
-            className="absolute top-0 left-0 w-full h-full z-0 pointer-events-none"
+            className="absolute inset-0 w-full h-full pointer-events-none"
             viewBox="0 0 400 100"
             preserveAspectRatio="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <defs>
-              <filter id="navShadow" x="-5%" y="-20%" width="110%" height="150%">
-                <feGaussianBlur stdDeviation="3" />
-              </filter>
-            </defs>
-
-            {/* Soft Curved Shadow */}
+            {/* One Continuous White Navigation Surface */}
             <path
               d="
-                M 0 0
+                M 0 26
+                Q 0 0 26 0
                 H 130
-                C 155 0, 155 45, 200 45
-                C 245 45, 245 0, 270 0
-                H 400
-                V 100
-                H 0
-                Z
-              "
-              fill="#000000"
-              opacity="0.06"
-              filter="url(#navShadow)"
-              transform="translate(0 2)"
-            />
-
-            {/* Main White Navigation Background */}
-            <path
-              d="
-                M 0 0
-                H 130
-                C 155 0, 155 45, 200 45
-                C 245 45, 245 0, 270 0
-                H 400
+                C 155 0 155 45 200 45
+                C 245 45 245 0 270 0
+                H 374
+                Q 400 0 400 26
                 V 100
                 H 0
                 Z
