@@ -94,7 +94,7 @@ export default function ChatListPage() {
         .no-hover-page .fab-btn:active {
           background-color: #5B46F6 !important;
           color: #5B46F6 !important;
-          box-shadow: 0 3px 8px rgba(91, 70, 246, 0.22) !important;
+          box-shadow: 0 0 6px rgba(91, 70, 246, 0.18) !important;
         }
         .no-hover-page .chat-row:hover,
         .no-hover-page .chat-row:focus,
@@ -205,7 +205,7 @@ export default function ChatListPage() {
       <div className="absolute bottom-0 left-0 right-0 z-20 select-none">
 
         {/* Purple center button — sits inside the curved dip */}
-        <div className="absolute -top-[22px] left-1/2 -translate-x-1/2 z-30">
+        <div className="absolute -top-[20px] left-1/2 -translate-x-1/2 z-30">
           <button
             type="button"
             onClick={() => setActiveNav('new')}
@@ -222,7 +222,7 @@ export default function ChatListPage() {
             drop-shadow follows the curve, so the dip stays visible on white. */}
         <div
           className="relative w-full h-[72px] flex"
-          style={{ filter: 'drop-shadow(0 -3px 8px rgba(0,0,0,0.06))' }}
+          style={{ filter: 'drop-shadow(0 -2px 6px rgba(0,0,0,0.05))' }}
         >
           {/* LEFT: Chats + Updates */}
           <div className="flex-1 min-w-0 h-full bg-white rounded-tl-[28px] flex items-center pl-1">
@@ -241,7 +241,7 @@ export default function ChatListPage() {
               <span className={`text-[11px] mt-1 tracking-tight ${activeNav === 'chats' ? 'font-bold' : 'font-medium'}`}>Chats</span>
             </button>
 
-            <button type="button" onClick={() => setActiveNav('updates')} className={navClass('updates')}>
+            <button type="button" onClick={() => setActiveNav('updates')} className={navClass('updates')} style={{ position: 'relative', left: 8 }}>
               <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={activeNav === 'updates' ? '2.3' : '1.9'} strokeLinecap="round">
                 <path d="M12 2.5a9.5 9.5 0 0 1 8.5 5.2" />
                 <path d="M21.3 11a9.5 9.5 0 0 1-5.8 9.8" />
@@ -254,22 +254,24 @@ export default function ChatListPage() {
           </div>
 
           {/* CENTER: curved dip (swims down, then back up) */}
+          {/* Perfect circular notch (r=36) around the 56px button with an even 8px gap,
+              plus smooth 12px rounded shoulders on both sides */}
           <svg
-            width="110"
+            width="100"
             height="72"
-            viewBox="0 0 110 72"
+            viewBox="0 0 100 72"
             className="block flex-shrink-0 -mx-px"
             aria-hidden="true"
           >
             <path
-              d="M0,0 C14,0 19,4 23,12 C31,30 41,40 55,40 C69,40 79,30 87,12 C91,4 96,0 110,0 L110,72 L0,72 Z"
+              d="M0,0 L2.17,0 A12,12 0 0 1 14.13,11 A36,36 0 0 0 85.87,11 A12,12 0 0 1 97.83,0 L100,0 L100,72 L0,72 Z"
               fill="white"
             />
           </svg>
 
           {/* RIGHT: Communities + Calls */}
           <div className="flex-1 min-w-0 h-full bg-white rounded-tr-[28px] flex items-center pr-1">
-            <button type="button" onClick={() => setActiveNav('communities')} className={navClass('communities')}>
+            <button type="button" onClick={() => setActiveNav('communities')} className={navClass('communities')} style={{ position: 'relative', left: -8 }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill={activeNav === 'communities' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="7.5" r="2.8" />
                 <path d="M7.5 18.5c0-2.5 2-4.2 4.5-4.2s4.5 1.7 4.5 4.2" />
