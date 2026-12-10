@@ -72,7 +72,7 @@ export default function ChatListPage() {
         </div>
       </div>
 
-      {/* TABS (Second Screenshot Height, Compact Width & Soft Color) */}
+      {/* TABS */}
       <div 
         className="flex items-center gap-2 px-4 py-1.5 overflow-x-auto"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
@@ -80,7 +80,7 @@ export default function ChatListPage() {
         <button
           type="button"
           onClick={() => setActiveTab('all')}
-          className={`px-2.5 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1 whitespace-nowrap transition-colors ${
+          className={`px-2.5 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1 whitespace-nowrap ${
             activeTab === 'all'
               ? 'bg-[#5B46F6] text-white shadow-sm'
               : 'bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
@@ -93,7 +93,7 @@ export default function ChatListPage() {
         <button
           type="button"
           onClick={() => setActiveTab('unread')}
-          className={`px-2.5 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1 whitespace-nowrap transition-colors ${
+          className={`px-2.5 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1 whitespace-nowrap ${
             activeTab === 'unread'
               ? 'bg-[#5B46F6] text-white shadow-sm'
               : 'bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
@@ -106,7 +106,7 @@ export default function ChatListPage() {
         <button
           type="button"
           onClick={() => setActiveTab('favorites')}
-          className={`px-2.5 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1 whitespace-nowrap transition-colors ${
+          className={`px-2.5 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1 whitespace-nowrap ${
             activeTab === 'favorites'
               ? 'bg-[#5B46F6] text-white shadow-sm'
               : 'bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
@@ -119,7 +119,7 @@ export default function ChatListPage() {
         <button
           type="button"
           onClick={() => setActiveTab('groups')}
-          className={`px-2.5 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1 whitespace-nowrap transition-colors ${
+          className={`px-2.5 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1 whitespace-nowrap ${
             activeTab === 'groups'
               ? 'bg-[#5B46F6] text-white shadow-sm'
               : 'bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
@@ -136,7 +136,7 @@ export default function ChatListPage() {
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {chats.map((chat, index) => (
-          <div key={index} className="flex items-center px-4 py-3 hover:bg-gray-50 cursor-pointer">
+          <div key={index} className="flex items-center px-4 py-3 cursor-pointer">
             
             {chat.isGroup ? (
               <div className="w-12 h-12 mr-4 relative flex-shrink-0">
@@ -178,7 +178,7 @@ export default function ChatListPage() {
           <button 
             type="button"
             onClick={() => setActiveNav('new')}
-            className="w-14 h-14 rounded-full bg-[#5B46F6] hover:bg-[#4e3ae6] active:scale-95 transition-all flex items-center justify-center text-[#5B46F6] shadow-md"
+            className="w-14 h-14 rounded-full bg-[#5B46F6] flex items-center justify-center text-[#5B46F6] shadow-md"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">
               <title>sharp-telegram</title>
@@ -195,7 +195,7 @@ export default function ChatListPage() {
           <button 
             type="button"
             onClick={() => setActiveNav('chats')}
-            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 transition-colors ${
+            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 ${
               activeNav === 'chats' ? 'text-[#5B46F6]' : 'text-[#6B7280]'
             }`}
           >
@@ -235,7 +235,7 @@ export default function ChatListPage() {
           <button 
             type="button"
             onClick={() => setActiveNav('updates')}
-            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 transition-colors ${
+            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 ${
               activeNav === 'updates' ? 'text-[#5B46F6]' : 'text-[#6B7280]'
             }`}
           >
@@ -258,7 +258,7 @@ export default function ChatListPage() {
           <button 
             type="button"
             onClick={() => setActiveNav('communities')}
-            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 transition-colors ${
+            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 ${
               activeNav === 'communities' ? 'text-[#5B46F6]' : 'text-[#6B7280]'
             }`}
           >
@@ -279,7 +279,7 @@ export default function ChatListPage() {
           <button 
             type="button"
             onClick={() => setActiveNav('calls')}
-            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 transition-colors ${
+            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 ${
               activeNav === 'calls' ? 'text-[#5B46F6]' : 'text-[#6B7280]'
             }`}
           >
