@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -25,6 +26,7 @@ export default function ChatListPage() {
 
   return (
     <div className="no-hover-page flex flex-col h-screen max-w-md mx-auto bg-[#F8F9FA] relative font-sans overflow-hidden">
+
       <style>{`
         .no-hover-page,
         .no-hover-page *,
@@ -36,6 +38,7 @@ export default function ChatListPage() {
           transition-duration: 0s !important;
           animation: none !important;
         }
+
         .no-hover-page button:hover,
         .no-hover-page button:focus,
         .no-hover-page button:focus-visible,
@@ -52,18 +55,21 @@ export default function ChatListPage() {
           outline: none !important;
           box-shadow: inherit !important;
         }
+
         .no-hover-page .nav-btn-inactive:hover,
         .no-hover-page .nav-btn-inactive:focus,
         .no-hover-page .nav-btn-inactive:active {
           color: #6B7280 !important;
           background-color: transparent !important;
         }
+
         .no-hover-page .nav-btn-active:hover,
         .no-hover-page .nav-btn-active:focus,
         .no-hover-page .nav-btn-active:active {
           color: #5B46F6 !important;
           background-color: transparent !important;
         }
+
         .no-hover-page .tab-btn-inactive:hover,
         .no-hover-page .tab-btn-inactive:focus,
         .no-hover-page .tab-btn-inactive:active {
@@ -71,18 +77,21 @@ export default function ChatListPage() {
           color: #374151 !important;
           border-color: #E2E6F3 !important;
         }
+
         .no-hover-page .tab-btn-active:hover,
         .no-hover-page .tab-btn-active:focus,
         .no-hover-page .tab-btn-active:active {
           background-color: #5B46F6 !important;
           color: #FFFFFF !important;
         }
+
         .no-hover-page .fab-btn:hover,
         .no-hover-page .fab-btn:focus,
         .no-hover-page .fab-btn:active {
           background-color: #5B46F6 !important;
           color: #5B46F6 !important;
         }
+
         .no-hover-page .chat-row:hover,
         .no-hover-page .chat-row:focus,
         .no-hover-page .chat-row:active {
@@ -96,22 +105,28 @@ export default function ChatListPage() {
           <img src="/pavogram-logo.png" alt="Logo" className="w-7 h-7 rounded-lg object-contain" />
           <h1 className="text-[20px] font-bold text-[#0D1017] tracking-tight">Pavogram</h1>
         </div>
-        
+
         <div className="flex items-center gap-5 text-[#0D1017]">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path>
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+            <path d="M21 3v5h-5"></path>
           </svg>
+
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle>
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
           </svg>
+
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="5" r="2.5"></circle><circle cx="12" cy="12" r="2.5"></circle><circle cx="12" cy="19" r="2.5"></circle>
+            <circle cx="12" cy="5" r="2.5"></circle>
+            <circle cx="12" cy="12" r="2.5"></circle>
+            <circle cx="12" cy="19" r="2.5"></circle>
           </svg>
         </div>
       </header>
 
       {/* STORIES */}
-      <div 
+      <div
         className="flex gap-4 overflow-x-auto px-4 py-1 pb-3"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
@@ -130,14 +145,14 @@ export default function ChatListPage() {
       <div className="px-4 py-2">
         <div className="flex items-center bg-white border border-gray-200 rounded-full px-4 py-2.5 text-sm text-gray-400 shadow-sm">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D2BB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 flex-shrink-0">
-            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" fill="#00D2BB" fillOpacity="0.2"/>
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" fill="#00D2BB" fillOpacity="0.2" />
           </svg>
           <input type="text" placeholder="Ask Pavogram AI or search chats..." className="bg-transparent outline-none w-full text-[#0D1017]" />
         </div>
       </div>
 
       {/* TABS */}
-      <div 
+      <div
         className="flex items-center gap-2 px-4 py-1.5 overflow-x-auto"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
@@ -150,7 +165,9 @@ export default function ChatListPage() {
               : 'tab-btn-inactive bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
           }`}
         >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+          </svg>
           All
         </button>
 
@@ -163,7 +180,9 @@ export default function ChatListPage() {
               : 'tab-btn-inactive bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
           }`}
         >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12H5V5h14v10z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12H5V5h14v10z" />
+          </svg>
           Unread
         </button>
 
@@ -176,7 +195,9 @@ export default function ChatListPage() {
               : 'tab-btn-inactive bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
           }`}
         >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+          </svg>
           Favorites
         </button>
 
@@ -189,19 +210,21 @@ export default function ChatListPage() {
               : 'tab-btn-inactive bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
           }`}
         >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+          </svg>
           Groups
         </button>
       </div>
 
       {/* CHAT LIST */}
-      <div 
+      <div
         className="flex-1 overflow-y-auto bg-white pb-24"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {chats.map((chat, index) => (
           <div key={index} className="chat-row flex items-center px-4 py-3">
-            
+
             {chat.isGroup ? (
               <div className="w-12 h-12 mr-4 relative flex-shrink-0">
                 <img src="https://i.pravatar.cc/150?img=12" alt="Group" className="w-8 h-8 rounded-full absolute top-0 left-0 border-2 border-white shadow-sm" />
@@ -216,16 +239,18 @@ export default function ChatListPage() {
                 <h3 className="font-semibold text-[#0D1017] text-[15px] truncate">{chat.name}</h3>
                 <span className="text-[11px] text-gray-500 flex-shrink-0 ml-2">{chat.time}</span>
               </div>
+
               <div className="flex justify-between items-center">
                 <p className="text-[13px] text-gray-500 truncate pr-2">{chat.msg}</p>
-                
+
                 {chat.unread > 0 ? (
                   <span className="bg-[#00D2BB] text-white text-[11px] font-bold w-5 h-5 flex items-center justify-center rounded-full flex-shrink-0">
                     {chat.unread}
                   </span>
                 ) : chat.isRead ? (
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00D2BB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
-                    <path d="M18 6L7 17l-5-5"></path><path d="M22 6L11 17"></path>
+                    <path d="M18 6L7 17l-5-5"></path>
+                    <path d="M22 6L11 17"></path>
                   </svg>
                 ) : null}
               </div>
@@ -236,13 +261,13 @@ export default function ChatListPage() {
 
       {/* BOTTOM NAVIGATION */}
       <div className="absolute bottom-0 left-0 right-0 z-20 select-none">
-        
-        {/* Pure Purple Center Button with Larger White Telegram Icon */}
+
+        {/* Purple Center Floating Telegram Button */}
         <div className="absolute -top-5 left-1/2 -translate-x-1/2 z-30">
-          <button 
+          <button
             type="button"
             onClick={() => setActiveNav('new')}
-            className="fab-btn w-14 h-14 rounded-full bg-[#5B46F6] flex items-center justify-center text-[#5B46F6] shadow-md outline-none"
+            className="fab-btn w-[64px] h-[64px] rounded-full bg-[#5B46F6] flex items-center justify-center text-[#5B46F6] shadow-[0_5px_18px_rgba(91,70,246,0.28)] outline-none"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">
               <title>sharp-telegram</title>
@@ -252,14 +277,61 @@ export default function ChatListPage() {
           </button>
         </div>
 
-        {/* Bottom Bar Container */}
-        <div className="relative w-full h-[68px] bg-white rounded-t-[26px] shadow-[0_-4px_20px_rgba(0,0,0,0.05)] flex items-center justify-between px-2">
-          
+        {/* Bottom Bar With Smooth U-Shaped Center Curve */}
+        <div className="relative w-full h-[68px] flex items-center justify-between px-2">
+
+          {/* SVG Curved White Background */}
+          <svg
+            className="absolute top-0 left-0 w-full h-full z-0 pointer-events-none"
+            viewBox="0 0 400 100"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <filter id="navShadow" x="-5%" y="-20%" width="110%" height="150%">
+                <feGaussianBlur stdDeviation="3" />
+              </filter>
+            </defs>
+
+            {/* Soft Curved Shadow */}
+            <path
+              d="
+                M 0 0
+                H 130
+                C 155 0, 155 45, 200 45
+                C 245 45, 245 0, 270 0
+                H 400
+                V 100
+                H 0
+                Z
+              "
+              fill="#000000"
+              opacity="0.06"
+              filter="url(#navShadow)"
+              transform="translate(0 2)"
+            />
+
+            {/* Main White Navigation Background */}
+            <path
+              d="
+                M 0 0
+                H 130
+                C 155 0, 155 45, 200 45
+                C 245 45, 245 0, 270 0
+                H 400
+                V 100
+                H 0
+                Z
+              "
+              fill="#FFFFFF"
+            />
+          </svg>
+
           {/* 1. Chats */}
-          <button 
+          <button
             type="button"
             onClick={() => setActiveNav('chats')}
-            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 outline-none ${
+            className={`relative z-10 flex flex-col items-center justify-center w-[20%] h-full pt-1 outline-none ${
               activeNav === 'chats' ? 'nav-btn-active text-[#5B46F6]' : 'nav-btn-inactive text-[#6B7280]'
             }`}
           >
@@ -290,16 +362,17 @@ export default function ChatListPage() {
                 strokeLinecap="round"
               />
             </svg>
+
             <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'chats' ? 'font-bold' : 'font-medium'}`}>
               Chats
             </span>
           </button>
 
           {/* 2. Updates */}
-          <button 
+          <button
             type="button"
             onClick={() => setActiveNav('updates')}
-            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 outline-none ${
+            className={`relative z-10 flex flex-col items-center justify-center w-[20%] h-full pt-1 outline-none ${
               activeNav === 'updates' ? 'nav-btn-active text-[#5B46F6]' : 'nav-btn-inactive text-[#6B7280]'
             }`}
           >
@@ -310,19 +383,20 @@ export default function ChatListPage() {
               <path d="M2.7 13a9.5 9.5 0 0 1 5.8-9.8" />
               <circle cx="12" cy="12" r="5.5" fill={activeNav === 'updates' ? 'currentColor' : 'none'} fillOpacity={activeNav === 'updates' ? '0.18' : '0'} />
             </svg>
+
             <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'updates' ? 'font-bold' : 'font-medium'}`}>
               Updates
             </span>
           </button>
 
           {/* Center Spacer */}
-          <div className="w-[20%]"></div>
+          <div className="relative z-10 w-[20%]"></div>
 
           {/* 3. Communities */}
-          <button 
+          <button
             type="button"
             onClick={() => setActiveNav('communities')}
-            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 outline-none ${
+            className={`relative z-10 flex flex-col items-center justify-center w-[20%] h-full pt-1 outline-none ${
               activeNav === 'communities' ? 'nav-btn-active text-[#5B46F6]' : 'nav-btn-inactive text-[#6B7280]'
             }`}
           >
@@ -334,22 +408,24 @@ export default function ChatListPage() {
               <circle cx="17.8" cy="9.5" r="2" />
               <path d="M21.2 18.5c0-1.8-1.3-3.2-3.1-3.4" />
             </svg>
+
             <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'communities' ? 'font-bold' : 'font-medium'}`}>
               Communities
             </span>
           </button>
 
           {/* 4. Calls */}
-          <button 
+          <button
             type="button"
             onClick={() => setActiveNav('calls')}
-            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 outline-none ${
+            className={`relative z-10 flex flex-col items-center justify-center w-[20%] h-full pt-1 outline-none ${
               activeNav === 'calls' ? 'nav-btn-active text-[#5B46F6]' : 'nav-btn-inactive text-[#6B7280]'
             }`}
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill={activeNav === 'calls' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
             </svg>
+
             <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'calls' ? 'font-bold' : 'font-medium'}`}>
               Calls
             </span>
