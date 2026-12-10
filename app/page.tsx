@@ -31,7 +31,7 @@ export default function ChatListPage() {
     }`;
 
   const navClass = (nav: typeof activeNav) =>
-    `flex flex-col items-center justify-center flex-1 h-full pt-1 outline-none ${
+    `flex flex-col items-center justify-center w-[70px] flex-shrink-0 h-full pt-1 outline-none [&>svg]:w-[27px] [&>svg]:h-[27px] ${
       activeNav === nav ? 'nav-btn-active text-[#5B46F6]' : 'nav-btn-inactive text-[#6B7280]'
     }`;
 
@@ -94,7 +94,7 @@ export default function ChatListPage() {
         .no-hover-page .fab-btn:active {
           background-color: #5B46F6 !important;
           color: #5B46F6 !important;
-          box-shadow: 0 8px 22px rgba(91, 70, 246, 0.45), 0 0 0 6px rgba(91, 70, 246, 0.08) !important;
+          box-shadow: 0 3px 8px rgba(91, 70, 246, 0.22) !important;
         }
         .no-hover-page .chat-row:hover,
         .no-hover-page .chat-row:focus,
@@ -205,13 +205,13 @@ export default function ChatListPage() {
       <div className="absolute bottom-0 left-0 right-0 z-20 select-none">
 
         {/* Purple center button — sits inside the curved dip */}
-        <div className="absolute -top-[24px] left-1/2 -translate-x-1/2 z-30">
+        <div className="absolute -top-[18px] left-1/2 -translate-x-1/2 z-30">
           <button
             type="button"
             onClick={() => setActiveNav('new')}
-            className="fab-btn w-[58px] h-[58px] rounded-full bg-[#5B46F6] flex items-center justify-center text-[#5B46F6] outline-none"
+            className="fab-btn w-[62px] h-[62px] rounded-full bg-[#5B46F6] flex items-center justify-center text-[#5B46F6] outline-none"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">
+            <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" fill="white" />
               <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2m4.64 6.8c-.15 1.58-.8 5.42-1.130 7.19c-.14.75-.42 1-.68 1.03c-.58.05-1.02-.38-1.58-.75c-.88-.58-1.380-.94-2.230-1.5c-.99-.65-.35-1.01.22-1.59c.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02c-.09.02-1.49.95-4.22 2.79c-.4.27-.76.41-1.08.4c-.36-.01-1.04-.2-1.55-.37c-.63-.2-1.12-.31-1.08-.66c.02-.18.27-.36.74-.55c2.92-1.27 4.86-2.11 5.83-2.51c2.78-1.16 3.35-1.36 3.73-1.36c.08 0 .27.02.39.12c.1.08.13.19.14.27c-.01.06.01.24 0 .38" />
             </svg>
@@ -221,11 +221,11 @@ export default function ChatListPage() {
         {/* Bar with curved notch: left piece + SVG notch + right piece.
             drop-shadow follows the curve, so the dip stays visible on white. */}
         <div
-          className="relative w-full h-[68px] flex"
-          style={{ filter: 'drop-shadow(0 -5px 12px rgba(0,0,0,0.07))' }}
+          className="relative w-full h-[76px] flex"
+          style={{ filter: 'drop-shadow(0 -4px 10px rgba(0,0,0,0.06))' }}
         >
-          {/* LEFT: Chats + Updates */}
-          <div className="flex-1 h-full bg-white rounded-tl-[26px] flex items-center pl-2">
+          {/* LEFT: Chats + Updates (Updates pinned next to the curve) */}
+          <div className="flex-1 h-full bg-white rounded-tl-[28px] flex items-center justify-between pl-3 pr-0">
             <button type="button" onClick={() => setActiveNav('chats')} className={navClass('chats')}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path
@@ -238,7 +238,7 @@ export default function ChatListPage() {
                 <line x1="8.5" y1="10.2" x2="15.5" y2="10.2" stroke={activeNav === 'chats' ? 'white' : 'currentColor'} strokeWidth="2.1" strokeLinecap="round" />
                 <line x1="8.5" y1="13.8" x2="13.2" y2="13.8" stroke={activeNav === 'chats' ? 'white' : 'currentColor'} strokeWidth="2.1" strokeLinecap="round" />
               </svg>
-              <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'chats' ? 'font-bold' : 'font-medium'}`}>Chats</span>
+              <span className={`text-[11.5px] mt-1 tracking-tight ${activeNav === 'chats' ? 'font-bold' : 'font-medium'}`}>Chats</span>
             </button>
 
             <button type="button" onClick={() => setActiveNav('updates')} className={navClass('updates')}>
@@ -249,26 +249,26 @@ export default function ChatListPage() {
                 <path d="M2.7 13a9.5 9.5 0 0 1 5.8-9.8" />
                 <circle cx="12" cy="12" r="5.5" fill={activeNav === 'updates' ? 'currentColor' : 'none'} fillOpacity={activeNav === 'updates' ? '0.18' : '0'} />
               </svg>
-              <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'updates' ? 'font-bold' : 'font-medium'}`}>Updates</span>
+              <span className={`text-[11.5px] mt-1 tracking-tight ${activeNav === 'updates' ? 'font-bold' : 'font-medium'}`}>Updates</span>
             </button>
           </div>
 
           {/* CENTER: curved dip (swims down, then back up) */}
           <svg
-            width="120"
-            height="68"
-            viewBox="0 0 120 68"
+            width="150"
+            height="76"
+            viewBox="0 0 150 76"
             className="block flex-shrink-0 -mx-px"
             aria-hidden="true"
           >
             <path
-              d="M0,0 C16,0 22,4 27,13 C35,31 46,40 60,40 C74,40 85,31 93,13 C98,4 104,0 120,0 L120,68 L0,68 Z"
+              d="M0,0 C20,0 28,5 34,16 C44,38 56,52 75,52 C94,52 106,38 116,16 C122,5 130,0 150,0 L150,76 L0,76 Z"
               fill="white"
             />
           </svg>
 
-          {/* RIGHT: Communities + Calls */}
-          <div className="flex-1 h-full bg-white rounded-tr-[26px] flex items-center pr-2">
+          {/* RIGHT: Communities + Calls (Communities pinned next to the curve) */}
+          <div className="flex-1 h-full bg-white rounded-tr-[28px] flex items-center justify-between pl-0 pr-3">
             <button type="button" onClick={() => setActiveNav('communities')} className={navClass('communities')}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill={activeNav === 'communities' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="7.5" r="2.8" />
@@ -278,14 +278,14 @@ export default function ChatListPage() {
                 <circle cx="17.8" cy="9.5" r="2" />
                 <path d="M21.2 18.5c0-1.8-1.3-3.2-3.1-3.4" />
               </svg>
-              <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'communities' ? 'font-bold' : 'font-medium'}`}>Communities</span>
+              <span className={`text-[11.5px] mt-1 tracking-tight ${activeNav === 'communities' ? 'font-bold' : 'font-medium'}`}>Communities</span>
             </button>
 
             <button type="button" onClick={() => setActiveNav('calls')} className={navClass('calls')}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill={activeNav === 'calls' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.910a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
-              <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'calls' ? 'font-bold' : 'font-medium'}`}>Calls</span>
+              <span className={`text-[11.5px] mt-1 tracking-tight ${activeNav === 'calls' ? 'font-bold' : 'font-medium'}`}>Calls</span>
             </button>
           </div>
         </div>
