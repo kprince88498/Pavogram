@@ -134,28 +134,42 @@ export default function ChatListPage() {
         ))}
       </div>
 
-      {/* 🚀 EXACT SECOND SCREENSHOT BOTTOM NAVIGATION 🚀 */}
+      {/* 🚀 EXACT THIRD SCREENSHOT BOTTOM NAVIGATION 🚀 */}
       <div className="absolute bottom-0 left-0 right-0 z-20 select-none">
         
-        {/* Center Floating Action Button */}
-        <div className="absolute -top-[22px] left-1/2 -translate-x-1/2 z-30">
-          <div className="w-[64px] h-[64px] rounded-full bg-white flex items-center justify-center shadow-[0_-3px_12px_rgba(0,0,0,0.06)]">
+        {/* Raised Center FAB with Curved Notch & Paper Plane with Crease */}
+        <div className="absolute -top-[28px] left-1/2 -translate-x-1/2 z-30">
+          <div className="w-[72px] h-[72px] rounded-full bg-white flex items-center justify-center shadow-[0_-6px_14px_rgba(91,70,246,0.08)]">
             <button 
               type="button"
               onClick={() => setActiveNav('new')}
-              className="w-[52px] h-[52px] rounded-full bg-[#5B46F6] hover:bg-[#4e3ae6] active:scale-95 transition-all flex items-center justify-center shadow-[0_6px_16px_rgba(91,70,246,0.45)]"
+              className="w-[58px] h-[58px] rounded-full bg-[#5B46F6] hover:bg-[#4e3ae6] active:scale-95 transition-all flex items-center justify-center shadow-[0_8px_18px_rgba(91,70,246,0.45)]"
             >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="white" className="-ml-0.5 mt-0.5">
-                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+              {/* Angled Paper Plane with subtle back-fold crease */}
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="none" className="-ml-0.5 mt-0.5">
+                <path
+                  d="M20.3 3.7C20.8 3.2 21.5 3.6 21.3 4.3L16.4 19.6C16.2 20.2 15.4 20.3 15 19.8L11.6 15.2L6.1 13.4C5.5 13.2 5.5 12.4 6 12.1L20.3 3.7Z"
+                  fill="white"
+                  stroke="white"
+                  strokeWidth="1.2"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M20.6 3.5L11.6 15.2L10.3 19.2C10.1 19.8 9.3 19.8 9.1 19.2L8.1 15.6"
+                  stroke="#5B46F6"
+                  strokeWidth="1.45"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </button>
           </div>
         </div>
 
-        {/* Bottom Bar Container */}
-        <div className="relative w-full h-[68px] bg-white border-t border-gray-100 rounded-t-[24px] shadow-[0_-4px_20px_rgba(0,0,0,0.05)] flex items-center justify-between px-2">
+        {/* Bottom Bar Container with Curved Center Dip */}
+        <div className="relative w-full h-[68px] bg-white rounded-t-[26px] shadow-[0_-4px_20px_rgba(0,0,0,0.05)] flex items-center justify-between px-2">
           
-          {/* 1. Chats */}
+          {/* 1. Chats (Round Bubble + 2 Lines + Bottom-Left Tail) */}
           <button 
             type="button"
             onClick={() => setActiveNav('chats')}
@@ -163,17 +177,33 @@ export default function ChatListPage() {
               activeNav === 'chats' ? 'text-[#5B46F6]' : 'text-[#6B7280]'
             }`}
           >
-            {activeNav === 'chats' ? (
-              <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 9h10v2H7V9zm6 5H7v-2h6v2z" />
-              </svg>
-            ) : (
-              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                <line x1="8" y1="9" x2="16" y2="9" />
-                <line x1="8" y1="13" x2="13" y2="13" />
-              </svg>
-            )}
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 3.5C7.03 3.5 3 7.19 3 11.74C3 13.79 3.81 15.66 5.15 17.1C5.34 17.31 5.42 17.6 5.36 17.88L4.78 20.55C4.68 21.02 5.14 21.41 5.58 21.22L8.49 19.95C8.72 19.85 8.98 19.84 9.22 19.91C10.1 20.17 11.03 20.31 12 20.31C16.97 20.31 21 16.62 21 12.07C21 7.19 16.97 3.5 12 3.5Z"
+                fill={activeNav === 'chats' ? 'currentColor' : 'none'}
+                stroke="currentColor"
+                strokeWidth={activeNav === 'chats' ? '1.6' : '2'}
+                strokeLinejoin="round"
+              />
+              <line
+                x1="8.5"
+                y1="10.2"
+                x2="15.5"
+                y2="10.2"
+                stroke={activeNav === 'chats' ? 'white' : 'currentColor'}
+                strokeWidth="2.1"
+                strokeLinecap="round"
+              />
+              <line
+                x1="8.5"
+                y1="13.8"
+                x2="13.2"
+                y2="13.8"
+                stroke={activeNav === 'chats' ? 'white' : 'currentColor'}
+                strokeWidth="2.1"
+                strokeLinecap="round"
+              />
+            </svg>
             <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'chats' ? 'font-bold' : 'font-medium'}`}>
               Chats
             </span>
