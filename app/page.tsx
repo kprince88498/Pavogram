@@ -41,7 +41,7 @@ export default function ChatListPage() {
         </div>
       </header>
 
-      {/* STORIES - Scrollbar completely hidden using inline styles */}
+      {/* STORIES */}
       <div 
         className="flex gap-4 overflow-x-auto px-4 py-1 pb-3"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
@@ -67,7 +67,7 @@ export default function ChatListPage() {
         </div>
       </div>
 
-      {/* TABS - Scrollbar completely hidden using inline styles */}
+      {/* TABS */}
       <div 
         className="flex gap-2 px-4 py-2 overflow-x-auto"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
@@ -130,49 +130,62 @@ export default function ChatListPage() {
         ))}
       </div>
 
-      {/* BOTTOM NAVIGATION */}
+      {/* 🚀 EXACT MOCKUP BOTTOM NAVIGATION 🚀 */}
       <div className="absolute bottom-0 w-full z-20">
-        <div className="relative w-full h-[70px] bg-white flex justify-between items-center px-4 rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+        <div className="relative w-full h-[75px] bg-white flex justify-between items-center px-2 rounded-t-3xl shadow-[0_-5px_15px_rgba(0,0,0,0.03)]">
           
-          <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 w-[90px] h-[45px] bg-white rounded-t-full border-t border-white"></div>
-          
-          <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 z-30">
-            <button className="bg-[#5B46F6] text-white p-4 rounded-full shadow-[0_4px_15px_rgba(91,70,246,0.4)] border-4 border-white">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
-              </svg>
-            </button>
-          </div>
-
-          <button className="flex flex-col items-center justify-center text-[#5B46F6] w-16 z-10">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+          {/* Chats */}
+          <button className="flex flex-col items-center justify-center w-[20%] text-[#5B46F6]">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
             </svg>
             <span className="text-[10px] font-bold mt-1">Chats</span>
           </button>
 
-          <button className="flex flex-col items-center justify-center text-gray-500 hover:text-[#5B46F6] w-16 z-10">
-             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line>
+          {/* Updates */}
+          <button className="flex flex-col items-center justify-center w-[20%] text-gray-500 hover:text-[#5B46F6] transition-colors">
+             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 16 16 12 12 8"></polyline>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
             </svg>
             <span className="text-[10px] font-medium mt-1">Updates</span>
           </button>
 
-          <div className="w-16"></div>
+          {/* Center Space for FAB */}
+          <div className="w-[20%]"></div>
 
-          <button className="flex flex-col items-center justify-center text-gray-500 hover:text-[#5B46F6] w-16 z-10">
-             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          {/* Communities */}
+          <button className="flex flex-col items-center justify-center w-[20%] text-gray-500 hover:text-[#5B46F6] transition-colors">
+             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
             </svg>
             <span className="text-[10px] font-medium mt-1">Communities</span>
           </button>
 
-          <button className="flex flex-col items-center justify-center text-gray-500 hover:text-[#5B46F6] w-16 z-10">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          {/* Calls */}
+          <button className="flex flex-col items-center justify-center w-[20%] text-gray-500 hover:text-[#5B46F6] transition-colors">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
             </svg>
             <span className="text-[10px] font-medium mt-1">Calls</span>
           </button>
+
+          {/* 🚀 The Exact Curved Cutout & FAB (Floating Paper Plane) 🚀 */}
+          <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 z-30">
+            {/* White Cutout Background */}
+            <div className="bg-white rounded-full p-[6px] shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+              {/* Purple Floating Button */}
+              <button className="bg-[#5B46F6] text-white p-3.5 rounded-full shadow-[0_4px_12px_rgba(91,70,246,0.4)] hover:bg-[#4a37d8] transition-all flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-7 h-7 ml-1">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
 
         </div>
       </div>
