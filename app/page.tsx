@@ -134,42 +134,27 @@ export default function ChatListPage() {
         ))}
       </div>
 
-      {/* 🚀 EXACT THIRD SCREENSHOT BOTTOM NAVIGATION 🚀 */}
+      {/* BOTTOM NAVIGATION */}
       <div className="absolute bottom-0 left-0 right-0 z-20 select-none">
         
-        {/* Raised Center FAB with Curved Notch & Paper Plane with Crease */}
-        <div className="absolute -top-[28px] left-1/2 -translate-x-1/2 z-30">
-          <div className="w-[72px] h-[72px] rounded-full bg-white flex items-center justify-center shadow-[0_-6px_14px_rgba(91,70,246,0.08)]">
-            <button 
-              type="button"
-              onClick={() => setActiveNav('new')}
-              className="w-[58px] h-[58px] rounded-full bg-[#5B46F6] hover:bg-[#4e3ae6] active:scale-95 transition-all flex items-center justify-center shadow-[0_8px_18px_rgba(91,70,246,0.45)]"
-            >
-              {/* Angled Paper Plane with subtle back-fold crease */}
-              <svg width="27" height="27" viewBox="0 0 24 24" fill="none" className="-ml-0.5 mt-0.5">
-                <path
-                  d="M20.3 3.7C20.8 3.2 21.5 3.6 21.3 4.3L16.4 19.6C16.2 20.2 15.4 20.3 15 19.8L11.6 15.2L6.1 13.4C5.5 13.2 5.5 12.4 6 12.1L20.3 3.7Z"
-                  fill="white"
-                  stroke="white"
-                  strokeWidth="1.2"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M20.6 3.5L11.6 15.2L10.3 19.2C10.1 19.8 9.3 19.8 9.1 19.2L8.1 15.6"
-                  stroke="#5B46F6"
-                  strokeWidth="1.45"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-          </div>
+        {/* Clean Center Button with User's SVG */}
+        <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-30">
+          <button 
+            type="button"
+            onClick={() => setActiveNav('new')}
+            className="w-12 h-12 rounded-full bg-[#5B46F6] hover:bg-[#4e3ae6] active:scale-95 transition-all flex items-center justify-center text-white shadow-md"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+              <title>sharp-telegram</title>
+              <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2m4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19c-.14.75-.42 1-.68 1.03c-.58.05-1.02-.38-1.58-.75c-.88-.58-1.38-.94-2.23-1.5c-.99-.65-.35-1.01.22-1.59c.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02c-.09.02-1.49.95-4.22 2.79c-.4.27-.76.41-1.08.4c-.36-.01-1.04-.2-1.55-.37c-.63-.2-1.12-.31-1.08-.66c.02-.18.27-.36.74-.55c2.92-1.27 4.86-2.11 5.83-2.51c2.78-1.16 3.35-1.36 3.73-1.36c.08 0 .27.02.39.12c.1.08.13.19.14.27c-.01.06.01.24 0 .38" />
+            </svg>
+          </button>
         </div>
 
-        {/* Bottom Bar Container with Curved Center Dip */}
+        {/* Bottom Bar Container */}
         <div className="relative w-full h-[68px] bg-white rounded-t-[26px] shadow-[0_-4px_20px_rgba(0,0,0,0.05)] flex items-center justify-between px-2">
           
-          {/* 1. Chats (Round Bubble + 2 Lines + Bottom-Left Tail) */}
+          {/* 1. Chats */}
           <button 
             type="button"
             onClick={() => setActiveNav('chats')}
@@ -229,7 +214,7 @@ export default function ChatListPage() {
             </span>
           </button>
 
-          {/* Center Spacer for FAB */}
+          {/* Center Spacer */}
           <div className="w-[20%]"></div>
 
           {/* 3. Communities */}
