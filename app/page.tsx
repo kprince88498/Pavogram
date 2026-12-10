@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 export default function ChatListPage() {
+  const [activeNav, setActiveNav] = useState('chats');
+
   const stories = [
     { name: "In meeting", img: "https://i.pravatar.cc/150?img=1" },
     { name: "Active", img: "https://i.pravatar.cc/150?img=2" },
@@ -130,62 +132,111 @@ export default function ChatListPage() {
         ))}
       </div>
 
-      {/* 🚀 EXACT MOCKUP BOTTOM NAVIGATION 🚀 */}
-      <div className="absolute bottom-0 w-full z-20">
-        <div className="relative w-full h-[75px] bg-white flex justify-between items-center px-2 rounded-t-3xl shadow-[0_-5px_15px_rgba(0,0,0,0.03)]">
+      {/* 🚀 EXACT SECOND SCREENSHOT BOTTOM NAVIGATION 🚀 */}
+      <div className="absolute bottom-0 left-0 right-0 z-20 select-none">
+        
+        {/* Center Floating Action Button (Solid White Paper Plane inside Purple Circle) */}
+        <div className="absolute -top-[22px] left-1/2 -translate-x-1/2 z-30">
+          <div className="w-[64px] h-[64px] rounded-full bg-white flex items-center justify-center shadow-[0_-3px_12px_rgba(0,0,0,0.06)]">
+            <button 
+              onClick={() => setActiveNav('new')}
+              className="w-[52px] h-[52px] rounded-full bg-[#5B46F6] hover:bg-[#4e3ae6] active:scale-95 transition-all flex items-center justify-center shadow-[0_6px_16px_rgba(91,70,246,0.45)]"
+            >
+              {/* Solid Filled Paper Plane SVG matching Screenshot 2 */}
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="white" className="-ml-0.5 mt-0.5">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Bottom Bar Container */}
+        <div className="relative w-full h-[68px] bg-white border-t border-gray-100 rounded-t-[24px] shadow-[0_-4px_20px_rgba(0,0,0,0.05)] flex items-center justify-between px-2">
           
-          {/* Chats */}
-          <button className="flex flex-col items-center justify-center w-[20%] text-[#5B46F6]">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
-            </svg>
-            <span className="text-[10px] font-bold mt-1">Chats</span>
+          {/* 1. Chats */}
+          <button 
+            onClick={() => setActiveNav('chats')}
+            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 transition-colors ${
+              activeNav === 'chats' ? 'text-[#5B46F6]' : 'text-[#6B7280]'
+            }`}
+          >
+            {activeNav === 'chats' ? (
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 9h10v2H7V9zm6 5H7v-2h6v2z" />
+              </svg>
+            ) : (
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <line x1="8" y1="9" x2="16" y2="9" />
+                <line x1="8" y1="13" x2="13" y2="13" />
+              </svg>
+            )}
+            <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'chats' ? 'font-bold' : 'font-medium'}`}>
+              Chats
+            </span>
           </button>
 
-          {/* Updates */}
-          <button className="flex flex-col items-center justify-center w-[20%] text-gray-500 hover:text-[#5B46F6] transition-colors">
-             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 16 16 12 12 8"></polyline>
-              <line x1="8" y1="12" x2="16" y2="12"></line>
+          {/* 2. Updates (Dashed Status Circle SVG matching Screenshot 2) */}
+          <button 
+            onClick={() => setActiveNav('updates')}
+            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 transition-colors ${
+              activeNav === 'updates' ? 'text-[#5B46F6]' : 'text-[#6B7280]'
+            }`}
+          >
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={activeNav === 'updates' ? '2.3' : '1.9'} strokeLinecap="round">
+              {/* Outer segmented status ring */}
+              <path d="M12 2.5a9.5 9.5 0 0 1 8.5 5.2" />
+              <path d="M21.3 11a9.5 9.5 0 0 1-5.8 9.8" />
+              <path d="M12 21.5a9.5 9.5 0 0 1-8.5-5.2" />
+              <path d="M2.7 13a9.5 9.5 0 0 1 5.8-9.8" />
+              {/* Inner circle */}
+              <circle cx="12" cy="12" r="5.5" fill={activeNav === 'updates' ? 'currentColor' : 'none'} fillOpacity={activeNav === 'updates' ? '0.18' : '0'} />
             </svg>
-            <span className="text-[10px] font-medium mt-1">Updates</span>
+            <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'updates' ? 'font-bold' : 'font-medium'}`}>
+              Updates
+            </span>
           </button>
 
-          {/* Center Space for FAB */}
+          {/* Center Spacer for FAB */}
           <div className="w-[20%]"></div>
 
-          {/* Communities */}
-          <button className="flex flex-col items-center justify-center w-[20%] text-gray-500 hover:text-[#5B46F6] transition-colors">
-             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          {/* 3. Communities (3-Person Group SVG matching Screenshot 2) */}
+          <button 
+            onClick={() => setActiveNav('communities')}
+            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 transition-colors ${
+              activeNav === 'communities' ? 'text-[#5B46F6]' : 'text-[#6B7280]'
+            }`}
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill={activeNav === 'communities' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              {/* Center person */}
+              <circle cx="12" cy="7.5" r="2.8" />
+              <path d="M7.5 18.5c0-2.5 2-4.2 4.5-4.2s4.5 1.7 4.5 4.2" />
+              {/* Left person */}
+              <circle cx="6.2" cy="9.5" r="2" />
+              <path d="M2.8 18.5c0-1.8 1.3-3.2 3.1-3.4" />
+              {/* Right person */}
+              <circle cx="17.8" cy="9.5" r="2" />
+              <path d="M21.2 18.5c0-1.8-1.3-3.2-3.1-3.4" />
             </svg>
-            <span className="text-[10px] font-medium mt-1">Communities</span>
+            <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'communities' ? 'font-bold' : 'font-medium'}`}>
+              Communities
+            </span>
           </button>
 
-          {/* Calls */}
-          <button className="flex flex-col items-center justify-center w-[20%] text-gray-500 hover:text-[#5B46F6] transition-colors">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          {/* 4. Calls (Phone Receiver SVG matching Screenshot 2) */}
+          <button 
+            onClick={() => setActiveNav('calls')}
+            className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 transition-colors ${
+              activeNav === 'calls' ? 'text-[#5B46F6]' : 'text-[#6B7280]'
+            }`}
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill={activeNav === 'calls' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
             </svg>
-            <span className="text-[10px] font-medium mt-1">Calls</span>
+            <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'calls' ? 'font-bold' : 'font-medium'}`}>
+              Calls
+            </span>
           </button>
-
-          {/* 🚀 The Exact Curved Cutout & FAB (Floating Paper Plane) 🚀 */}
-          <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 z-30">
-            {/* White Cutout Background */}
-            <div className="bg-white rounded-full p-[6px] shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
-              {/* Purple Floating Button */}
-              <button className="bg-[#5B46F6] text-white p-3.5 rounded-full shadow-[0_4px_12px_rgba(91,70,246,0.4)] hover:bg-[#4a37d8] transition-all flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-7 h-7 ml-1">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
-                </svg>
-              </button>
-            </div>
-          </div>
 
         </div>
       </div>
