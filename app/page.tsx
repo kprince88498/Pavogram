@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 
 export default function ChatListPage() {
   const [activeNav, setActiveNav] = useState<'chats' | 'updates' | 'new' | 'communities' | 'calls'>('chats');
+  const [activeTab, setActiveTab] = useState<'all' | 'unread' | 'favorites' | 'groups'>('all');
 
   const stories = [
     { name: "In meeting", img: "https://i.pravatar.cc/150?img=1" },
@@ -71,25 +72,60 @@ export default function ChatListPage() {
         </div>
       </div>
 
-      {/* COMPACT CAPSULE TABS (~40% smaller capsule, slightly smaller text) */}
+      {/* TABS (Second Screenshot Height, Compact Width & Soft Color) */}
       <div 
-        className="flex items-center gap-1.5 px-4 py-1.5 overflow-x-auto"
+        className="flex items-center gap-2 px-4 py-1.5 overflow-x-auto"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
-        <button type="button" className="bg-[#5B46F6] text-white px-2 py-0.5 rounded-full text-[11.5px] font-medium flex items-center gap-1 whitespace-nowrap shadow-sm">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <button
+          type="button"
+          onClick={() => setActiveTab('all')}
+          className={`px-2.5 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1 whitespace-nowrap transition-colors ${
+            activeTab === 'all'
+              ? 'bg-[#5B46F6] text-white shadow-sm'
+              : 'bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
+          }`}
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
           All
         </button>
-        <button type="button" className="bg-white border border-gray-200 text-gray-600 px-2 py-0.5 rounded-full text-[11.5px] font-medium flex items-center gap-1 whitespace-nowrap shadow-sm">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12H5V5h14v10z"/></svg>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('unread')}
+          className={`px-2.5 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1 whitespace-nowrap transition-colors ${
+            activeTab === 'unread'
+              ? 'bg-[#5B46F6] text-white shadow-sm'
+              : 'bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
+          }`}
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12H5V5h14v10z"/></svg>
           Unread
         </button>
-        <button type="button" className="bg-white border border-gray-200 text-gray-600 px-2 py-0.5 rounded-full text-[11.5px] font-medium flex items-center gap-1 whitespace-nowrap shadow-sm">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('favorites')}
+          className={`px-2.5 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1 whitespace-nowrap transition-colors ${
+            activeTab === 'favorites'
+              ? 'bg-[#5B46F6] text-white shadow-sm'
+              : 'bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
+          }`}
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           Favorites
         </button>
-        <button type="button" className="bg-white border border-gray-200 text-gray-600 px-2 py-0.5 rounded-full text-[11.5px] font-medium flex items-center gap-1 whitespace-nowrap shadow-sm">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('groups')}
+          className={`px-2.5 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1 whitespace-nowrap transition-colors ${
+            activeTab === 'groups'
+              ? 'bg-[#5B46F6] text-white shadow-sm'
+              : 'bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
+          }`}
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
           Groups
         </button>
       </div>
@@ -137,16 +173,16 @@ export default function ChatListPage() {
       {/* BOTTOM NAVIGATION */}
       <div className="absolute bottom-0 left-0 right-0 z-20 select-none">
         
-        {/* Pure Purple Center Button with Large White Telegram Icon Only */}
+        {/* Pure Purple Center Button with Larger White Telegram Icon */}
         <div className="absolute -top-5 left-1/2 -translate-x-1/2 z-30">
           <button 
             type="button"
             onClick={() => setActiveNav('new')}
             className="w-14 h-14 rounded-full bg-[#5B46F6] hover:bg-[#4e3ae6] active:scale-95 transition-all flex items-center justify-center text-[#5B46F6] shadow-md"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">
               <title>sharp-telegram</title>
-              <circle cx="12" cy="12" r="9.5" fill="white" />
+              <circle cx="12" cy="12" r="10" fill="white" />
               <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2m4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19c-.14.75-.42 1-.68 1.03c-.58.05-1.02-.38-1.58-.75c-.88-.58-1.38-.94-2.23-1.5c-.99-.65-.35-1.01.22-1.59c.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02c-.09.02-1.49.95-4.22 2.79c-.4.27-.76.41-1.08.4c-.36-.01-1.04-.2-1.55-.37c-.63-.2-1.12-.31-1.08-.66c.02-.18.27-.36.74-.55c2.92-1.27 4.86-2.11 5.83-2.51c2.78-1.16 3.35-1.36 3.73-1.36c.08 0 .27.02.39.12c.1.08.13.19.14.27c-.01.06.01.24 0 .38" />
             </svg>
           </button>
