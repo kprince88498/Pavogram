@@ -1,7 +1,9 @@
+'use client';
+
 import React, { useState } from 'react';
 
 export default function ChatListPage() {
-  const [activeNav, setActiveNav] = useState('chats');
+  const [activeNav, setActiveNav] = useState<'chats' | 'updates' | 'new' | 'communities' | 'calls'>('chats');
 
   const stories = [
     { name: "In meeting", img: "https://i.pravatar.cc/150?img=1" },
@@ -74,19 +76,19 @@ export default function ChatListPage() {
         className="flex gap-2 px-4 py-2 overflow-x-auto"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
-        <button className="bg-[#5B46F6] text-white px-3.5 py-1.5 rounded-full text-[13px] font-medium flex items-center gap-1.5 whitespace-nowrap shadow-sm">
+        <button type="button" className="bg-[#5B46F6] text-white px-3.5 py-1.5 rounded-full text-[13px] font-medium flex items-center gap-1.5 whitespace-nowrap shadow-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
           All
         </button>
-        <button className="bg-white border border-gray-200 text-gray-600 px-3.5 py-1.5 rounded-full text-[13px] font-medium flex items-center gap-1.5 whitespace-nowrap shadow-sm">
+        <button type="button" className="bg-white border border-gray-200 text-gray-600 px-3.5 py-1.5 rounded-full text-[13px] font-medium flex items-center gap-1.5 whitespace-nowrap shadow-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12H5V5h14v10z"/></svg>
           Unread
         </button>
-        <button className="bg-white border border-gray-200 text-gray-600 px-3.5 py-1.5 rounded-full text-[13px] font-medium flex items-center gap-1.5 whitespace-nowrap shadow-sm">
+        <button type="button" className="bg-white border border-gray-200 text-gray-600 px-3.5 py-1.5 rounded-full text-[13px] font-medium flex items-center gap-1.5 whitespace-nowrap shadow-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           Favorites
         </button>
-        <button className="bg-white border border-gray-200 text-gray-600 px-3.5 py-1.5 rounded-full text-[13px] font-medium flex items-center gap-1.5 whitespace-nowrap shadow-sm">
+        <button type="button" className="bg-white border border-gray-200 text-gray-600 px-3.5 py-1.5 rounded-full text-[13px] font-medium flex items-center gap-1.5 whitespace-nowrap shadow-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
           Groups
         </button>
@@ -135,14 +137,14 @@ export default function ChatListPage() {
       {/* 🚀 EXACT SECOND SCREENSHOT BOTTOM NAVIGATION 🚀 */}
       <div className="absolute bottom-0 left-0 right-0 z-20 select-none">
         
-        {/* Center Floating Action Button (Solid White Paper Plane inside Purple Circle) */}
+        {/* Center Floating Action Button */}
         <div className="absolute -top-[22px] left-1/2 -translate-x-1/2 z-30">
           <div className="w-[64px] h-[64px] rounded-full bg-white flex items-center justify-center shadow-[0_-3px_12px_rgba(0,0,0,0.06)]">
             <button 
+              type="button"
               onClick={() => setActiveNav('new')}
               className="w-[52px] h-[52px] rounded-full bg-[#5B46F6] hover:bg-[#4e3ae6] active:scale-95 transition-all flex items-center justify-center shadow-[0_6px_16px_rgba(91,70,246,0.45)]"
             >
-              {/* Solid Filled Paper Plane SVG matching Screenshot 2 */}
               <svg width="24" height="24" viewBox="0 0 24 24" fill="white" className="-ml-0.5 mt-0.5">
                 <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
               </svg>
@@ -155,6 +157,7 @@ export default function ChatListPage() {
           
           {/* 1. Chats */}
           <button 
+            type="button"
             onClick={() => setActiveNav('chats')}
             className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 transition-colors ${
               activeNav === 'chats' ? 'text-[#5B46F6]' : 'text-[#6B7280]'
@@ -176,20 +179,19 @@ export default function ChatListPage() {
             </span>
           </button>
 
-          {/* 2. Updates (Dashed Status Circle SVG matching Screenshot 2) */}
+          {/* 2. Updates */}
           <button 
+            type="button"
             onClick={() => setActiveNav('updates')}
             className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 transition-colors ${
               activeNav === 'updates' ? 'text-[#5B46F6]' : 'text-[#6B7280]'
             }`}
           >
             <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={activeNav === 'updates' ? '2.3' : '1.9'} strokeLinecap="round">
-              {/* Outer segmented status ring */}
               <path d="M12 2.5a9.5 9.5 0 0 1 8.5 5.2" />
               <path d="M21.3 11a9.5 9.5 0 0 1-5.8 9.8" />
               <path d="M12 21.5a9.5 9.5 0 0 1-8.5-5.2" />
               <path d="M2.7 13a9.5 9.5 0 0 1 5.8-9.8" />
-              {/* Inner circle */}
               <circle cx="12" cy="12" r="5.5" fill={activeNav === 'updates' ? 'currentColor' : 'none'} fillOpacity={activeNav === 'updates' ? '0.18' : '0'} />
             </svg>
             <span className={`text-[10.5px] mt-1 tracking-tight ${activeNav === 'updates' ? 'font-bold' : 'font-medium'}`}>
@@ -200,21 +202,19 @@ export default function ChatListPage() {
           {/* Center Spacer for FAB */}
           <div className="w-[20%]"></div>
 
-          {/* 3. Communities (3-Person Group SVG matching Screenshot 2) */}
+          {/* 3. Communities */}
           <button 
+            type="button"
             onClick={() => setActiveNav('communities')}
             className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 transition-colors ${
               activeNav === 'communities' ? 'text-[#5B46F6]' : 'text-[#6B7280]'
             }`}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill={activeNav === 'communities' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              {/* Center person */}
               <circle cx="12" cy="7.5" r="2.8" />
               <path d="M7.5 18.5c0-2.5 2-4.2 4.5-4.2s4.5 1.7 4.5 4.2" />
-              {/* Left person */}
               <circle cx="6.2" cy="9.5" r="2" />
               <path d="M2.8 18.5c0-1.8 1.3-3.2 3.1-3.4" />
-              {/* Right person */}
               <circle cx="17.8" cy="9.5" r="2" />
               <path d="M21.2 18.5c0-1.8-1.3-3.2-3.1-3.4" />
             </svg>
@@ -223,8 +223,9 @@ export default function ChatListPage() {
             </span>
           </button>
 
-          {/* 4. Calls (Phone Receiver SVG matching Screenshot 2) */}
+          {/* 4. Calls */}
           <button 
+            type="button"
             onClick={() => setActiveNav('calls')}
             className={`flex flex-col items-center justify-center w-[20%] h-full pt-1 transition-colors ${
               activeNav === 'calls' ? 'text-[#5B46F6]' : 'text-[#6B7280]'
