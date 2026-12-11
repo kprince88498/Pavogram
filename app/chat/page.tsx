@@ -32,21 +32,20 @@ export default function ChatRoomPage() {
 
     ws.current.onopen = () => setIsConnected(true);
 
-    ws.current.onmessage = (event) => {
+     ws.current.onmessage = (event) => {
   try {
-    // Backend se aane wala JSON message parse karein
     const data = JSON.parse(event.data);
     const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     
-    // Agar sender name "Prince" (apna naam) hai, toh "me" set karein, warna "them"
-    const isMe = data.sender === MY_USERNAME;
+    // 🚀 Yahan Check ho raha hai ki message kisne bheja
+    const isMe = data.sender === MY_USERNAME; 
 
     setMessages((prev) => [
       ...prev,
       { 
         id: Date.now().toString(), 
         text: data.text, 
-        sender: isMe ? 'me' : 'them', // Yahan fix kiya
+        sender: isMe ? 'me' : 'them', // Agar sender 'Prince' hai toh 'me', warna 'them'
         time: now 
       }
     ]);
@@ -102,12 +101,12 @@ export default function ChatRoomPage() {
         </div>
 
         {messages.map((msg) => {
-  const isMe = msg.sender === 'me'; // Yeh check update kiya
+  const isMe = msg.sender === 'me';
   return (
     <div key={msg.id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} mb-3`}>
       <div className={`${isMe ? 'bg-[#5B46F6] text-white rounded-tr-sm' : 'bg-white text-[#0D1017] rounded-tl-sm'} px-3.5 py-2.5 rounded-2xl shadow-sm max-w-[85%] text-[13px] leading-relaxed relative`}>
         
-        {/* Agar dusre ka message hai, toh sender ka naam dikhao */}
+        {/* Agar dusre ka message hai toh naam dikhao */}
         {!isMe && <div className="text-[10px] font-bold text-[#5B46F6] mb-1">{msg.sender}</div>}
         
         {msg.text}
