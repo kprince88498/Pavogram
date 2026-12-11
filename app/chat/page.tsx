@@ -1,27 +1,111 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 
+// Message ka structure define kar rahe hain
+interface ChatMessage {
+  id: string;
+  text: string;
+  sender: 'me' | 'them';
+  time: string;
+}
+
 export default function ChatRoomPage() {
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    // Thode dummy messages shuru mein dikhane ke liye
+    { id: '1', text: 'Hi, Pavogram ka naya design kaisa lag raha hai?', sender: 'them', time: '10:20 AM' },
+    { id: '2', text: 'Bahut badhiya! Pure white background aur brand colors ekdum clean lag rahe hain.', sender: 'me', time: '10:21 AM' },
+  ]);
+  const [input, setInput] = useState("");
+  const [isConnected, setIsConnected] = useState(false);
+  const ws = useRef<WebSocket | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Auto scroll to bottom
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  useEffect(() => {
+    // Render ka live WebSocket URL
+    const wsUrl = process.env.NEXT_PUBLIC_WS_URL || 'wss://pavogram-backend-1.onrender.com/ws';
+    ws.current = new WebSocket(wsUrl);
+
+    ws.current.onopen = () => {
+      console.log("✅ Connected to Pavogram Backend!");
+      setIsConnected(true);
+    };
+
+    ws.current.onmessage = (event) => {
+      console.log("📩 Message from server: ", event.data);
+      // Jab backend se message aaye, use list mein add karein
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      setMessages((prev) => [
+        ...prev,
+        { id: Date.now().toString(), text: event.data, sender: 'them', time: now }
+      ]);
+    };
+
+    ws.current.onclose = () => {
+      console.log("❌ Disconnected from server");
+      setIsConnected(false);
+    };
+
+    // Cleanup on unmount
+    return () => {
+      ws.current?.close();
+    };
+  }, []);
+
+  const sendMessage = () => {
+    if (ws.current && input.trim() !== "" && ws.current.readyState === WebSocket.OPEN) {
+      // Backend ko message bhejein
+      ws.current.send(input);
+      
+      // Apne UI mein message add karein (sender 'me')
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      setMessages((prev) => [
+        ...prev,
+        { id: Date.now().toString(), text: input, sender: 'me', time: now }
+      ]);
+      
+      setInput(""); // Input clear karein
+    } else {
+      alert("Server se connection nahi hai ya message khali hai!");
+    }
+  };
+
+  // Enter key dabane par message send ho
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      sendMessage();
+    }
+  };
+
   return (
     <div className="flex flex-col h-screen max-w-md mx-auto bg-[#F4F5F9] relative font-sans overflow-hidden">
-      
+
       {/* 1. HEADER */}
       <header className="flex items-center justify-between px-3 py-2.5 bg-white shadow-sm z-10 sticky top-0">
         <div className="flex items-center gap-2">
-          {/* Back Button */}
           <Link href="/" className="p-1 -ml-1 text-gray-600 hover:text-gray-900 transition-colors">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline>
             </svg>
           </Link>
-          
+
           <img src="https://i.pravatar.cc/150?img=9" alt="Anya Sharma" className="w-9 h-9 rounded-full object-cover ml-1" />
-          
+
           <div className="flex flex-col">
             <h2 className="text-[15px] font-bold text-[#0D1017] leading-tight">Anya Sharma</h2>
-            <span className="text-[10px] font-medium text-[#00D2BB]">Encrypted & instant</span>
+            <span className={`text-[10px] font-medium ${isConnected ? 'text-[#00D2BB]' : 'text-gray-400'}`}>
+              {isConnected ? 'Encrypted & instant (Online)' : 'Connecting...'}
+            </span>
           </div>
         </div>
 
@@ -46,99 +130,40 @@ export default function ChatRoomPage() {
       </header>
 
       {/* 2. CHAT MESSAGES AREA */}
-      {/* Note: Yahan background mein halka sa pattern ya map jaisa texture hai mockup mein, filhal humne clean bg rakha hai */}
       <div className="flex-1 overflow-y-auto p-4 pb-2" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
         
-        {/* Date / System Message (Optional) */}
         <div className="flex justify-center mb-4">
           <span className="bg-white/80 text-gray-500 text-[10px] px-3 py-1 rounded-full shadow-sm">Today</span>
         </div>
 
-        {/* Received Message 1 (Left) */}
-        <div className="flex flex-col items-start mb-3">
-          <div className="bg-white text-[#0D1017] px-3.5 py-2.5 rounded-2xl rounded-tl-sm shadow-sm max-w-[85%] text-[13px] leading-relaxed relative">
-            Hi, Pavogram ka naya design kaisa lag raha hai?
-            <div className="text-[9px] text-gray-400 text-right mt-1 ml-4">10:20 AM</div>
-          </div>
-        </div>
-
-        {/* Sent Message 1 (Right) */}
-        <div className="flex flex-col items-end mb-3">
-          <div className="bg-[#5B46F6] text-white px-3.5 py-2.5 rounded-2xl rounded-tr-sm shadow-sm max-w-[85%] text-[13px] leading-relaxed relative">
-            Bahut badhiya! Pure white background aur brand colors ekdum clean lag rahe hain.
-            <div className="flex items-center justify-end gap-1 mt-1">
-              <span className="text-[9px] text-blue-200">10:21 AM</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white">
-                <path d="M18 6L7 17l-5-5"></path><path d="M22 6L11 17"></path>
-              </svg>
+        {/* Dynamic Messages Mapping */}
+        {messages.map((msg) => (
+          <div key={msg.id} className={`flex flex-col ${msg.sender === 'me' ? 'items-end' : 'items-start'} mb-3`}>
+            <div className={`${
+              msg.sender === 'me' 
+                ? 'bg-[#5B46F6] text-white rounded-tr-sm' 
+                : 'bg-white text-[#0D1017] rounded-tl-sm'
+              } px-3.5 py-2.5 rounded-2xl shadow-sm max-w-[85%] text-[13px] leading-relaxed relative`}
+            >
+              {msg.text}
+              <div className={`flex items-center justify-end gap-1 mt-1 ${msg.sender === 'me' ? 'text-blue-200' : 'text-gray-400'}`}>
+                <span className="text-[9px]">{msg.time}</span>
+                {msg.sender === 'me' && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white">
+                    <path d="M18 6L7 17l-5-5"></path><path d="M22 6L11 17"></path>
+                  </svg>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* Received Voice Note (Left) */}
-        <div className="flex flex-col items-start mb-3">
-          <div className="bg-white text-[#0D1017] p-2.5 rounded-2xl rounded-tl-sm shadow-sm max-w-[85%] flex items-center gap-3">
-            <button className="w-8 h-8 bg-[#F4F5F9] rounded-full flex items-center justify-center text-[#5B46F6]">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            </button>
-            <div className="flex items-center gap-0.5 h-6">
-              {/* Fake Waveform */}
-              <div className="w-1 h-2 bg-[#5B46F6] rounded-full opacity-50"></div>
-              <div className="w-1 h-4 bg-[#5B46F6] rounded-full"></div>
-              <div className="w-1 h-3 bg-[#5B46F6] rounded-full opacity-80"></div>
-              <div className="w-1 h-6 bg-[#5B46F6] rounded-full"></div>
-              <div className="w-1 h-2 bg-[#5B46F6] rounded-full opacity-60"></div>
-              <div className="w-1 h-4 bg-[#5B46F6] rounded-full"></div>
-              <div className="w-1 h-5 bg-[#5B46F6] rounded-full opacity-90"></div>
-              <div className="w-1 h-3 bg-[#5B46F6] rounded-full opacity-40"></div>
-            </div>
-            <div className="text-[9px] text-gray-400 mt-4 ml-1">10:22 AM</div>
-          </div>
-        </div>
-
-        {/* Received File Attachment (Left) */}
-        <div className="flex flex-col items-start mb-3">
-          <div className="bg-white text-[#0D1017] p-2.5 rounded-2xl rounded-tl-sm shadow-sm max-w-[85%] flex items-center gap-3">
-            <div className="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center text-red-500">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>
-              </svg>
-            </div>
-            <div>
-              <p className="text-[13px] font-semibold truncate">Project Schedule.pdf</p>
-              <p className="text-[10px] text-gray-400">1.2 MB • PDF</p>
-            </div>
-            <div className="text-[9px] text-gray-400 self-end mb-1 ml-2">10:22 AM</div>
-          </div>
-        </div>
-
-        {/* Received Message 2 (Left) */}
-        <div className="flex flex-col items-start mb-3">
-          <div className="bg-white text-[#0D1017] px-3.5 py-2.5 rounded-2xl rounded-tl-sm shadow-sm max-w-[85%] text-[13px] leading-relaxed relative">
-            Haan, WhatsApp jaisa familiar hai par indigo-mint theme se fresh look hai.
-            <div className="text-[9px] text-gray-400 text-right mt-1 ml-4">10:22 AM</div>
-          </div>
-        </div>
-
-        {/* Sent Message 2 (Right) */}
-        <div className="flex flex-col items-end mb-3">
-          <div className="bg-[#5B46F6] text-white px-3.5 py-2.5 rounded-2xl rounded-tr-sm shadow-sm max-w-[85%] text-[13px] leading-relaxed relative">
-            Exactly! Sending the final UI now.
-            <div className="flex items-center justify-end gap-1 mt-1">
-              <span className="text-[9px] text-blue-200">10:23 AM</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white">
-                <path d="M18 6L7 17l-5-5"></path><path d="M22 6L11 17"></path>
-              </svg>
-            </div>
-          </div>
-        </div>
-
+        ))}
+        {/* Auto scroll target */}
+        <div ref={messagesEndRef} />
       </div>
 
       {/* 3. INPUT AREA */}
       <div className="bg-white p-2.5 border-t border-gray-100 z-20 pb-4">
         <div className="flex items-center gap-2">
-          {/* Input Field */}
           <div className="flex-1 flex items-center bg-[#F4F5F9] rounded-full px-3 py-2">
             <button className="text-gray-400 hover:text-[#5B46F6] mr-2">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -149,6 +174,9 @@ export default function ChatRoomPage() {
               type="text" 
               placeholder="Type a message..." 
               className="bg-transparent outline-none w-full text-[14px] text-[#0D1017] placeholder-gray-400"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyPress}
             />
             <button className="text-gray-400 hover:text-[#5B46F6] ml-2">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -162,8 +190,11 @@ export default function ChatRoomPage() {
             </button>
           </div>
 
-          {/* Send Button */}
-          <button className="w-11 h-11 bg-[#5B46F6] text-white rounded-full flex items-center justify-center shadow-md hover:bg-[#4a37d8] transition-colors flex-shrink-0">
+          {/* Send Button (Ab ye Clickable hai) */}
+          <button 
+            onClick={sendMessage}
+            className="w-11 h-11 bg-[#5B46F6] text-white rounded-full flex items-center justify-center shadow-md hover:bg-[#4a37d8] transition-colors flex-shrink-0"
+          >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 -ml-0.5">
               <path d="M3.478 2.404a.75.75 0 0 0-.926.941l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.404Z" />
             </svg>
