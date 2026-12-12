@@ -19,19 +19,24 @@ export default function ChatListPage() {
 
   // Backend se data fetch karne ka logic
   useEffect(() => {
-    const backendUrl = 'https://pavogram-backend-1.onrender.com/api/chats';
-    
-    fetch(backendUrl)
-      .then(res => res.json())
-      .then(data => {
-        setChats(data);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error("Failed to fetch chats:", err);
-        setLoading(false);
-      });
-  }, []);
+  // Dhyan se dekhein, https:// aur aage /api/chats sahi hona chahiye
+  const backendUrl = 'https://pavogram-backend-1.onrender.com/api/chats';
+  
+  fetch(backendUrl)
+    .then(res => {
+      if(!res.ok) throw new Error("Server error");
+      return res.json();
+    })
+    .then(data => {
+      console.log("Chats fetched from DB:", data); // Debugging ke liye
+      setChats(data);
+      setLoading(false);
+    })
+    .catch(err => {
+      console.error("Failed to fetch chats:", err);
+      setLoading(false);
+    });
+}, []);
 
   const stories = [
     { name: "In meeting", img: "https://i.pravatar.cc/150?img=1" },
