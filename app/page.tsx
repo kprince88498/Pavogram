@@ -25,10 +25,11 @@ export default function ChatListPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [newUsername, setNewUsername] = useState('');
   
-  // Apna naam (Filhal test ke liye Prince)
+  // 3-Dot Menu ke liye naya State
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const MY_USERNAME = "Prince";
 
-  // Chats fetch karein
   const fetchChats = () => {
     fetch('https://pavogram-backend-1.onrender.com/api/chats')
       .then(res => res.json())
@@ -36,7 +37,6 @@ export default function ChatListPage() {
       .catch(err => { console.error("Failed to fetch chats:", err); setLoading(false); });
   };
 
-  // Users fetch karein
   const fetchUsers = () => {
     fetch('https://pavogram-backend-1.onrender.com/api/users')
       .then(res => res.json())
@@ -49,7 +49,6 @@ export default function ChatListPage() {
     fetchUsers(); 
   }, []);
 
-  // Naya user register karein
   const handleRegister = () => {
     if (!newUsername.trim()) return;
     fetch('https://pavogram-backend-1.onrender.com/api/register', {
@@ -58,11 +57,10 @@ export default function ChatListPage() {
       body: JSON.stringify({ name: newUsername })
     }).then(() => {
       setNewUsername('');
-      fetchUsers(); // List refresh karein
+      fetchUsers(); 
     });
   };
 
-  // Jab kisi user par click karein
   const startChat = (userName: string) => {
     window.location.href = `/chat?user=${userName}&me=${MY_USERNAME}`;
   };
@@ -81,15 +79,15 @@ export default function ChatListPage() {
       activeTab === tab ? 'tab-btn-active bg-[#5B46F6] text-white shadow-sm' : 'tab-btn-inactive bg-[#EEF0F8] text-[#374151] border border-[#E2E6F3]'
     }`;
 
+  // Nav class mein color black (#0D1017) kar diya hai
   const navClass = (nav: typeof activeNav) =>
     `flex flex-col items-center justify-center flex-1 min-w-0 h-full pt-1 outline-none whitespace-nowrap [&>svg]:w-[25px] [&>svg]:h-[25px] ${
-      activeNav === nav ? 'nav-btn-active text-[#5B46F6]' : 'nav-btn-inactive text-[#6B7280]'
+      activeNav === nav ? 'nav-btn-active text-[#5B46F6]' : 'nav-btn-inactive text-[#0D1017]'
     }`;
 
   return (
     <div className="no-hover-page flex flex-col h-screen max-w-md mx-auto bg-[#F8F9FA] relative font-sans overflow-hidden">
       
-      {/* Original CSS Styles */}
       <style>{`
         .no-hover-page, .no-hover-page *, .no-hover-page *::before, .no-hover-page *::after {
           -webkit-tap-highlight-color: transparent !important;
@@ -104,7 +102,7 @@ export default function ChatListPage() {
           outline: none !important;
         }
         .no-hover-page .nav-btn-inactive:hover, .no-hover-page .nav-btn-inactive:focus, .no-hover-page .nav-btn-inactive:active {
-          color: #6B7280 !important;
+          color: #0D1017 !important;
           background-color: transparent !important;
         }
         .no-hover-page .nav-btn-active:hover, .no-hover-page .nav-btn-active:focus, .no-hover-page .nav-btn-active:active {
@@ -130,7 +128,7 @@ export default function ChatListPage() {
         }
       `}</style>
 
-      {/* HEADER (Restored full icons) */}
+      {/* HEADER */}
       <header className="flex items-center justify-between px-4 py-3 bg-[#F8F9FA] sticky top-0 z-10">
         <div className="flex items-center gap-2">
           <img src="/pavogram-logo.png" alt="Logo" className="w-7 h-7 rounded-lg object-contain" />
@@ -144,11 +142,30 @@ export default function ChatListPage() {
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle>
           </svg>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="5" r="2.5"></circle><circle cx="12" cy="12" r="2.5"></circle><circle cx="12" cy="19" r="2.5"></circle>
-          </svg>
+          {/* 3-Dot Menu Button - Isko clickable banaya hai */}
+          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="relative">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="5" r="2.5"></circle><circle cx="12" cy="12" r="2.5"></circle><circle cx="12" cy="19" r="2.5"></circle>
+            </svg>
+          </button>
         </div>
       </header>
+
+      {/* 3-DOT MENU DROPDOWN (WhatsApp Style) */}
+      {isMenuOpen && (
+        <>
+          {/* Invisible overlay to close menu when clicking outside */}
+          <div className="fixed inset-0 z-40" onClick={() => setIsMenuOpen(false)}></div>
+          
+          <div className="absolute top-14 right-4 w-56 bg-white rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.15)] z-50 py-2 flex flex-col">
+            <button className="text-left px-5 py-3 text-[15px] text-[#0D1017] hover:bg-gray-50">New group</button>
+            <button className="text-left px-5 py-3 text-[15px] text-[#0D1017] hover:bg-gray-50">New broadcast</button>
+            <button className="text-left px-5 py-3 text-[15px] text-[#0D1017] hover:bg-gray-50">Linked devices</button>
+            <button className="text-left px-5 py-3 text-[15px] text-[#0D1017] hover:bg-gray-50">Starred messages</button>
+            <button className="text-left px-5 py-3 text-[15px] text-[#0D1017] hover:bg-gray-50">Settings</button>
+          </div>
+        </>
+      )}
 
       {/* STORIES */}
       <div className="flex gap-4 overflow-x-auto px-4 py-1 pb-3" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
@@ -173,7 +190,7 @@ export default function ChatListPage() {
         </div>
       </div>
 
-      {/* TABS (Restored all) */}
+      {/* TABS */}
       <div className="flex items-center gap-2 px-4 py-1.5 overflow-x-auto" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
         <button type="button" onClick={() => setActiveTab('all')} className={tabClass('all')}>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg>
@@ -217,10 +234,8 @@ export default function ChatListPage() {
         )}
       </div>
 
-      {/* BOTTOM NAVIGATION (Restored exact design) */}
+      {/* BOTTOM NAVIGATION */}
       <div className="absolute bottom-0 left-0 right-0 z-20 select-none">
-        
-        {/* Floating Button for New Chat */}
         <div className="absolute -top-[20px] left-1/2 -translate-x-1/2 z-30">
           <button
             type="button"
@@ -236,7 +251,7 @@ export default function ChatListPage() {
 
         <div className="relative w-full h-[72px] flex" style={{ filter: 'drop-shadow(0 -2px 6px rgba(0,0,0,0.05))' }}>
           
-          {/* LEFT SIDE: Chats + Updates */}
+          {/* LEFT */}
           <div className="flex-1 min-w-0 h-full bg-white rounded-tl-[28px] flex items-center pl-1">
             <button type="button" onClick={() => setActiveNav('chats')} className={navClass('chats')}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -259,12 +274,11 @@ export default function ChatListPage() {
             </button>
           </div>
 
-          {/* CENTER NOTCH SVG */}
           <svg width="100" height="72" viewBox="0 0 100 72" className="block flex-shrink-0 -mx-px" aria-hidden="true">
             <path d="M0,0 L2.17,0 A12,12 0 0 1 14.13,11 A36,36 0 0 0 85.87,11 A12,12 0 0 1 97.83,0 L100,0 L100,72 L0,72 Z" fill="white" />
           </svg>
 
-          {/* RIGHT SIDE: Communities + Calls */}
+          {/* RIGHT */}
           <div className="flex-1 min-w-0 h-full bg-white rounded-tr-[28px] flex items-center pr-1">
             <button type="button" onClick={() => setActiveNav('communities')} className={navClass('communities')} style={{ position: 'relative', left: -8 }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill={activeNav === 'communities' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
